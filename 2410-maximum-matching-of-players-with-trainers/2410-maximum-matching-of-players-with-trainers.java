@@ -1,16 +1,19 @@
 class Solution {
-    public int matchPlayersAndTrainers(int[] players, int[] trainers) {
-        Arrays.sort(players);
-        Arrays.sort(trainers);
-        int cnt=0;
-        int i=0,j=0;
-        while(i<players.length && j<trainers.length){
-            if(players[i] <= trainers[j]){
-                cnt++;
+    public int matchPlayersAndTrainers(int[] a1, int[] a2) {
+        Arrays.sort(a1);
+        Arrays.sort(a2);
+        int i=0;
+        int j=0;
+        int ans=0;
+        while(i<a1.length && j<a2.length){
+            if(a1[i]<=a2[j]){
+                ans++;
                 i++;
+                j++;
             }
-            j++;
+            else
+                j++;
         }
-        return cnt;
+        return ans;
     }
 }
